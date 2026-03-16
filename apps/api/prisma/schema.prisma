@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Donation {
+  id            String   @id @default(cuid())
+  donorName     String
+  amountCents   Int
+  source        String
+  donatedAt     DateTime
+  externalRef   String?  @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

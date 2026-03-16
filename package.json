@@ -1,0 +1,17 @@
+{
+  "name": "rivers-donation-management",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @rivers/web run dev",
+    "dev:api": "npm --workspace @rivers/api run dev",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "prisma:generate": "npm --workspace @rivers/api run prisma:generate",
+    "prisma:migrate": "npm --workspace @rivers/api run prisma:migrate"
+  }
+}
